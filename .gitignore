@@ -1,4 +1,7 @@
 node_modules/
+.ocr-venv/
+__pycache__/
+*.pyc
 *.csv
 *.log
 .DS_Store

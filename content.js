@@ -20,7 +20,10 @@
         ? titleElement.closest("a[href]") : links.find(a => core.videoUrl(a.href));
       const author = card.querySelector(".bili-video-card__info--author, .up-name, .upname");
       const title = titleElement?.getAttribute("title") || titleElement?.textContent || link?.getAttribute("title") || "";
-      return {title:title.trim(), author:(author?.textContent || "").trim(), url:link?.href || ""};
+      const image = card.querySelector(".bili-video-card__cover img, .bili-video-card__image img, img");
+      const coverUrl = [image?.getAttribute("data-src"), image?.currentSrc, image?.getAttribute("src")]
+        .map(core.coverUrl).find(Boolean) || "";
+      return {title:title.trim(), author:(author?.textContent || "").trim(), url:link?.href || "", coverUrl};
     }).filter(row => core.videoUrl(row.url) && row.title);
   }
   function signature(rows) { return rows.map(r => core.videoUrl(r.url)).join("|"); }
@@ -56,7 +59,7 @@
   async function finish(job, note) {
     job.status = "done"; job.note = note; job.pending = null;
     if (await save(job) && job.rows.length) {
-      try { await rpc("export"); } catch { /* Manual export remains available. */ }
+      try { await rpc("complete"); } catch { /* Manual export remains available. */ }
     }
   }
   async function run() {
