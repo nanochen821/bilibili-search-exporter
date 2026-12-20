@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili 搜尋匯出工具",
+  "version": "0.1.0",
+  "description": "匯出目前搜尋頁面的影片標題、作者與網址。",
+  "permissions": [
+    "storage",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://search.bilibili.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bilibili 搜尋匯出"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://search.bilibili.com/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
